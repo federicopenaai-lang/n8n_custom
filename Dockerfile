@@ -8,6 +8,6 @@ USER root
 # Si el problema persiste, simplemente cambia este número o fecha y haz un nuevo push.
 # Cache Invalidation: 2025-06-12 17:00
 
-RUN npm install @supabase/supabase-js axios date-fns zod
+RUN npm install -g @supabase/supabase-js axios date-fns zod
 
 USER node
