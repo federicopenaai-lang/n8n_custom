@@ -1,15 +1,9 @@
-FROM node:18-bullseye
-
-RUN npm install -g n8n
+FROM n8nio/n8n:1.98.1
 
 USER root
+
+RUN npm cache clean --force
 
 RUN npm install @supabase/supabase-js@latest date-fns redis zod
 
 USER node
-
-WORKDIR /home/node/.n8n
-
-EXPOSE 5678
-
-CMD ["n8n"]
