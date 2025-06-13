@@ -1,9 +1,9 @@
-FROM n8nio/n8n:stable
+FROM n8nio/n8n:latest
 
 USER root
 
-RUN npm cache clean --force
+# RUN npm cache clean --force
 
-RUN npm install @supabase/supabase-js date-fns redis zod
+RUN npm install date-fns redis zod
 
 USER node
