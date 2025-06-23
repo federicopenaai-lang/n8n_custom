@@ -17,10 +17,11 @@ n8n es una herramienta de automatización de flujos de trabajo que permite conec
 
 La imagen personalizada incluye las siguientes librerías NPM:
 
-- **@supabase/supabase-js**: Cliente oficial de JavaScript para Supabase, ideal para interactuar con bases de datos y servicios de backend
+- **date-fns-tz**: Librería moderna para manipulación y formateo de fechas
 - **axios**: Cliente HTTP popular para realizar peticiones a APIs REST
 - **date-fns**: Librería moderna para manipulación y formateo de fechas
 - **zod**: Validador de esquemas TypeScript-first para validación de datos
+- **redis**: Cliente Redis para operaciones con Redis
 
 ## 🛠️ Uso
 
@@ -74,4 +75,3 @@ Esta imagen personalizada es especialmente útil para:
 - La imagen mantiene la configuración de usuario `node` para seguir las mejores prácticas de seguridad
 - Todas las librerías se instalan globalmente y están disponibles para usar en los workflows de n8n
 - La imagen se basa en la versión más reciente de n8n oficial
-

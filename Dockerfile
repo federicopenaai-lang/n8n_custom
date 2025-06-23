@@ -4,6 +4,6 @@ USER root
 
 # RUN npm cache clean --force
 
-RUN npm install date-fns redis zod
+RUN npm install date-fns redis zod axios date-fns-tz
 
 USER node
