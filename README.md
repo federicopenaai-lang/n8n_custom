@@ -65,10 +65,10 @@ n8n-custom/
 
 Esta imagen personalizada es especialmente útil para:
 
-- **Integración con Supabase**: Workflows que requieren interacción con bases de datos Supabase
 - **Peticiones HTTP avanzadas**: Uso de axios para llamadas a APIs complejas
 - **Manipulación de fechas**: Workflows que requieren cálculos o formateo de fechas
 - **Validación de datos**: Workflows que necesitan validar esquemas de datos complejos
+- **Redis**: Workflows que requieren almacenamiento temporal de datos
 
 ## 📝 Notas
 
