@@ -11,7 +11,7 @@ USER root
 # Instalar librería dentro del árbol interno de n8n
 # (único lugar que el task-runner permite cargar módulos externos)
 RUN pnpm install --dir /usr/local/lib/node_modules/n8n \
-    countries-and-timezones@3.8.0 --no-audit --no-fund
+    countries-and-timezones@3.8.0
 
 # Ajustar permisos
 RUN chown -R node:node /usr/local/lib/node_modules/n8n/node_modules
