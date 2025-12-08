@@ -17,11 +17,7 @@ n8n es una herramienta de automatización de flujos de trabajo que permite conec
 
 La imagen personalizada incluye las siguientes librerías NPM:
 
-- **date-fns-tz**: Librería moderna para manipulación y formateo de fechas
-- **axios**: Cliente HTTP popular para realizar peticiones a APIs REST
-- **date-fns**: Librería moderna para manipulación y formateo de fechas
-- **zod**: Validador de esquemas TypeScript-first para validación de datos
-- **redis**: Cliente Redis para operaciones con Redis
+- **countries-and-timezones**: Librería para trabajar con zonas horarias y países (v3.8.0)
 
 ## 🛠️ Uso
 
@@ -47,10 +43,18 @@ Una vez que el contenedor esté ejecutándose, puedes acceder a n8n en: `http://
 
 ## 🔧 Personalización
 
-Para agregar librerías adicionales, modifica el archivo `Dockerfile` añadiendo los paquetes deseados al comando `npm install`:
+Para agregar librerías adicionales, se recomienda seguir el patrón establecido en el `Dockerfile` para asegurar la persistencia y correcta carga de los módulos:
+
+1. Instalar el paquete en `/data`
+2. Crear un enlace simbólico hacia `node_modules` de n8n
+3. Ajustar permisos
+
+Ejemplo en Dockerfile:
 
 ```dockerfile
-RUN npm install @supabase/supabase-js axios date-fns zod nueva-libreria
+RUN npm --prefix /data install nombre-libreria
+RUN ln -sf /data/node_modules/nombre-libreria /usr/local/lib/node_modules/n8n/node_modules/nombre-libreria
+RUN chown -R node:node /data/node_modules
 ```
 
 ## 📁 Estructura del Proyecto
@@ -65,10 +69,7 @@ n8n-custom/
 
 Esta imagen personalizada es especialmente útil para:
 
-- **Peticiones HTTP avanzadas**: Uso de axios para llamadas a APIs complejas
-- **Manipulación de fechas**: Workflows que requieren cálculos o formateo de fechas
-- **Validación de datos**: Workflows que necesitan validar esquemas de datos complejos
-- **Redis**: Workflows que requieren almacenamiento temporal de datos
+- **Gestión de Zonas Horarias**: Workflows que requieren información precisa sobre países y sus zonas horarias.
 
 ## 📝 Notas
 
